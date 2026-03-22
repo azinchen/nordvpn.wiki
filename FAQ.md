@@ -1,0 +1,61 @@
+# FAQ
+
+## Credentials
+
+**Q: Can I use my regular NordVPN email and password?**
+No. You need **service credentials** (a separate username/password) specifically for OpenVPN connections. See [Getting Service Credentials](https://github.com/azinchen/nordvpn#getting-service-credentials).
+
+**Q: Where do I find my service credentials?**
+Log into [Nord Account Dashboard](https://my.nordaccount.com/) → NordVPN → Advanced Settings → Set up NordVPN manually → Service credentials tab.
+
+## Features
+
+**Q: Does this support WireGuard?**
+No. This container uses OpenVPN only. The `TECHNOLOGY` variable accepts `openvpn_udp` (default) or `openvpn_tcp`.
+
+**Q: Can I use port forwarding / access services from the internet?**
+No. NordVPN does not support inbound port forwarding. You can only access services from your LAN by publishing ports on the VPN container and setting `NETWORK` to include your LAN CIDR.
+
+**Q: How do I know which server I'm connected to?**
+Check the container logs: `docker logs vpn | grep "Server:"`. Or run the network diagnostic: `docker exec vpn /usr/local/bin/network-diagnostic --basic`.
+
+**Q: Can I connect to a specific server?**
+Yes. Use the server hostname in `COUNTRY` or `CITY`: `-e COUNTRY=es1234` or `-e CITY=uk2567`. Specific servers get priority with `load=0`.
+
+## Networking
+
+**Q: Why can't my app containers reach my LAN?**
+Set `NETWORK` to include your LAN CIDR (e.g., `-e NETWORK=192.168.1.0/24`). Docker subnets and LAN ranges are not auto-allowed. See [Local Network Access](Local-Network-Access).
+
+**Q: Why do I need to publish ports on the VPN container instead of the app container?**
+Containers using `network_mode: "service:vpn"` share the VPN container's network namespace. They don't have their own network stack, so port publishing only works on the VPN container.
+
+**Q: Does IPv6 work?**
+The container applies an IPv6 firewall (default DROP), but does not route IPv6 through the VPN. To prevent IPv6 leaks, disable it at the daemon or container level. See [IPv6 Configuration](IPv6-Configuration).
+
+## Operations
+
+**Q: Why do my app containers lose network after VPN restarts?**
+Containers sharing the VPN's network namespace reference the old namespace after a restart. You must restart them too. See [Updating and Maintenance](Updating-and-Maintenance).
+
+**Q: How often should I reconnect?**
+Every 4–8 hours is common. Use `RECREATE_VPN_CRON` for scheduled switching and `CHECK_CONNECTION_CRON` for health monitoring. See [Automatic Reconnection](Automatic-Reconnection).
+
+**Q: What happens if the VPN drops?**
+The kill switch blocks all traffic except `NETWORK` CIDRs and NordVPN API IPs. If health monitoring is configured, the container will automatically reconnect. See [Security Model](Security-Model).
+
+## Permissions
+
+**Q: I'm getting permission errors on mounted volumes. How do I fix this?**
+The container runs OpenVPN as the `nordvpn` user (UID/GID `912` by default). Set `PUID` and `PGID` to match your host user's UID/GID. See [Permissions](Permissions).
+
+## Compatibility
+
+**Q: Does this work on Raspberry Pi?**
+Yes. The image supports `arm/v6`, `arm/v7`, and `arm64`. Docker pulls the correct architecture automatically.
+
+**Q: Does this work on Synology / QNAP NAS?**
+Generally yes, but some NAS devices have older kernels or limited iptables support. The container auto-detects nft vs legacy backends. Check logs for `[ENTRYPOINT] Using IPv4 backend:` to verify.
+
+**Q: What's the difference between Docker Hub and GHCR images?**
+They are identical. Use whichever registry is more convenient: `azinchen/nordvpn` (Docker Hub) or `ghcr.io/azinchen/nordvpn` (GitHub Container Registry).

@@ -1,0 +1,150 @@
+# Architecture and Internals
+
+This page describes how the container works internally. Useful for contributors, debugging, and understanding the boot sequence.
+
+## Boot Sequence
+
+The container uses [s6-overlay](https://github.com/just-containers/s6-overlay) for process supervision. Services start in a defined order:
+
+```
+entrypoint (container start)
+  │
+  ├─ init-adduser        Create nordvpn user/group
+  ├─ init-createauth     Write credentials file (0600, owned by nordvpn)
+  ├─ init-createmgmtpwfile  Generate management interface password
+  ├─ init-firewall       Apply iptables rules (depends on entrypoint backend selection)
+  ├─ init-setupcron      Configure cron jobs from RECREATE_VPN_CRON / CHECK_CONNECTION_CRON
+  │
+  ├─ svc-nordvpn         Main OpenVPN service (long-running)
+  └─ svc-cron            Cron daemon (long-running)
+```
+
+## Key Scripts
+
+### `entrypoint` — Backend selection & default-deny
+
+Location: `/usr/local/bin/entrypoint`
+
+1. Detects kernel version
+2. Tests nft and legacy iptables backends by toggling a chain policy
+3. Exports selected backends (`IPT`, `IP6T`) to `/run/xt/backend.env`
+4. Sets `INPUT`, `OUTPUT`, `FORWARD` to `DROP` on both IPv4 and IPv6
+5. Allows loopback traffic
+
+### `backend-functions` — Shared utilities
+
+Location: `/usr/local/bin/backend-functions`
+
+Sourced by every script. Provides:
+- `run4()` / `run6()` — Execute iptables commands with logging (non-fatal)
+- `run4_critical()` / `run6_critical()` — Execute or sleep forever on failure
+- `is_vpn_connected()` — Checks for tun0 interface
+- `mgmt_cmd()` — Sends authenticated commands to OpenVPN management interface
+- `log()` / `log_error()` / `log_warning()` — Timestamped logging
+- `parse_cron()` — Converts cron expressions to human-readable descriptions
+
+### `vpn-config` — Server selection
+
+Location: `/usr/local/bin/vpn-config`
+
+1. Resolves COUNTRY/CITY/GROUP/TECHNOLOGY to numeric IDs using JSON data files
+2. Builds NordVPN API query URL
+3. Fetches server list using pinned API IPs (no DNS)
+4. Detects specific server hostnames and gives them `load=0`
+5. Sorts by load (multi-location) or keeps API order (single location)
+6. Applies `RANDOM_TOP` if set
+7. Writes selected server's OpenVPN config to disk
+
+### `svc-nordvpn/run` — OpenVPN launcher
+
+Location: `/etc/s6-overlay/s6-rc.d/svc-nordvpn/run`
+
+1. Calls `vpn-config` to get server configuration
+2. Extracts VPN server IP/port/protocol from the OVPN file
+3. Adds temporary firewall rule in `VPN-SERVER` chain for the server
+4. Appends `--data-ciphers` if not already set
+5. Launches OpenVPN with auth, management port, and nordvpn group
+6. Waits for tun0 interface (up to 60 seconds)
+7. Optionally runs network diagnostics
+8. Blocks on OpenVPN process
+
+### `svc-nordvpn/finish` — Cleanup on disconnect
+
+Location: `/etc/s6-overlay/s6-rc.d/svc-nordvpn/finish`
+
+1. Flushes `VPN-SERVER` iptables chain
+2. Sends SIGTERM via management interface (5-second timeout)
+3. Removes OVPN config file
+
+### `vpn-healthcheck` — Connection monitoring
+
+Location: `/usr/local/bin/vpn-healthcheck`
+
+1. Sends HTTP HEAD requests to configured URL(s)
+2. Retries `CHECK_CONNECTION_ATTEMPTS` times with configurable interval
+3. If all fail, calls `vpn-reconnect`
+
+### `vpn-reconnect` — Service restart
+
+Location: `/usr/local/bin/vpn-reconnect`
+
+1. Stops `svc-nordvpn` via s6-rc
+2. Waits 2 seconds
+3. Restarts `svc-nordvpn`
+
+### `network-diagnostic` — Debug tool
+
+Location: `/usr/local/bin/network-diagnostic`
+
+Two modes:
+- `--basic`: Public IP + geolocation only
+- `--full` (default): Complete diagnostics including interfaces, iptables rules, DNS, routes, OpenVPN status
+
+## Data Files
+
+Located in `/usr/local/share/nordvpn/data/`:
+
+| File | Purpose |
+|------|---------|
+| `countries.json` | Country name/code/ID mappings |
+| `groups.json` | Server group definitions |
+| `technologies.json` | VPN technology definitions |
+| `template.ovpn` | Base OpenVPN configuration template |
+
+## State Files
+
+| Path | Purpose |
+|------|---------|
+| `/run/xt/backend.env` | Selected iptables backend (IPT, IP6T) |
+| `/run/xt/nordvpn.ovpn` | Current server's OpenVPN config |
+| `/run/xt/auth` | Credentials file (0600) |
+| `/run/xt/mgmt-pw` | Management interface password |
+
+## OpenVPN Management Interface
+
+The container runs an OpenVPN management interface for status queries and graceful shutdown:
+
+| Setting | Value |
+|---------|-------|
+| Host | `127.0.0.1` |
+| Port | `7505` |
+| Auth | Password from `/run/xt/mgmt-pw` |
+
+Used internally by:
+- `vpn-healthcheck` — queries connection state
+- `network-diagnostic` — fetches uptime, remote IP, protocol details
+- `svc-nordvpn/finish` — sends SIGTERM for graceful shutdown
+
+Authentication flow: the `mgmt_cmd()` function connects via netcat, sends the password, waits for the prompt, sends the command, then quits.
+
+## Firewall Chain Structure
+
+```
+INPUT chain:  ACCEPT lo → ACCEPT ESTABLISHED,RELATED → [NETWORK CIDRs] → DROP
+OUTPUT chain: ACCEPT lo → ACCEPT ESTABLISHED,RELATED → VPN-SERVER → [NETWORK CIDRs] → ACCEPT tun0 → [NORDVPNAPI IPs] → DROP
+FORWARD chain: ACCEPT ESTABLISHED,RELATED → ACCEPT tun0 → DROP
+
+VPN-SERVER chain: [temporary rule for current VPN server IP:port]
+
+NAT/POSTROUTING: MASQUERADE on tun0
+```
