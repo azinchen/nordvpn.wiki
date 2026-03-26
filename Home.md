@@ -31,4 +31,5 @@ If you're new, start with the [README](https://github.com/azinchen/nordvpn#readm
 
 ### Reference
 - **[FAQ](FAQ)** — Frequently asked questions
+- **[Supported Platforms](Supported-Platforms)** — Available architectures and Raspberry Pi notes
 - **[Architecture and Internals](Architecture-and-Internals)** — How the s6-overlay stages, scripts, and firewall work under the hood
