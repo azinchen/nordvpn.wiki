@@ -23,4 +23,5 @@
 
 **Reference**
 - [FAQ](FAQ)
+- [Supported Platforms](Supported-Platforms)
 - [Architecture and Internals](Architecture-and-Internals)
