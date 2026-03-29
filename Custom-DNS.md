@@ -6,7 +6,7 @@ This page covers how to override the DNS servers used inside the VPN tunnel.
 
 ## Method 1: Bind-Mount a Custom `resolv.conf`
 
-The simplest approach that requires no code changes. Mount a custom `resolv.conf` file as read-only so OpenVPN's `up.sh` script cannot overwrite it:
+The simplest approach. Mount a custom `resolv.conf` file as read-only so OpenVPN's `up.sh` script cannot overwrite it:
 
 **1. Create a `resolv.conf` file:**
 
