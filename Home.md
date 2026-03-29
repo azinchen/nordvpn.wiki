@@ -14,6 +14,7 @@ If you're new, start with the [README](https://github.com/azinchen/nordvpn#readm
 - **[Automatic Reconnection](Automatic-Reconnection)** — Scheduled reconnection, failure handling, and health monitoring
 - **[Local Network Access](Local-Network-Access)** — Allow LAN and inter-container traffic through the firewall
 - **[OpenVPN Options](OpenVPN-Options)** — Custom OpenVPN flags, default ciphers, and reconnection tuning
+- **[Custom DNS](Custom-DNS)** — Override NordVPN's DNS servers with custom ones (Cloudflare, Google, etc.)
 - **[Permissions](Permissions)** — PUID/PGID configuration for volume permissions
 
 ### Security

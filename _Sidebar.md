@@ -6,6 +6,7 @@
 - [Automatic Reconnection](Automatic-Reconnection)
 - [Local Network Access](Local-Network-Access)
 - [OpenVPN Options](OpenVPN-Options)
+- [Custom DNS](Custom-DNS)
 - [Permissions](Permissions)
 
 **Security**
