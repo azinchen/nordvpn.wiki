@@ -1,5 +1,3 @@
-# Security Model
-
 This page describes the container's firewall behavior, kill switch, and network access control in detail.
 
 ## Traffic Control & Kill Switch

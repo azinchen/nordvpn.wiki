@@ -1,5 +1,3 @@
-# Docker Compose Examples
-
 ## Simple VPN + Application Setup
 
 ```yaml

@@ -1,5 +1,3 @@
-# IPv6 Configuration
-
 This image **applies an IPv6 firewall** (when `ip6tables` is available and IPv6 is enabled): `INPUT`/`FORWARD`/`OUTPUT` default to `DROP`. It does **not** change IPv6 sysctls from inside the container (many environments mount `/proc/sys` read-only).
 
 If your Docker runtime assigns IPv6 addresses and you want to avoid IPv6 leaks, choose **one** of the following options.

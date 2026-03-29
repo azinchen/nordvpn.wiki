@@ -1,5 +1,3 @@
-# OpenVPN Options
-
 The `OPENVPN_OPTS` environment variable lets you pass additional flags directly to the OpenVPN process. This page documents the default behavior and commonly useful options.
 
 ## Default Cipher Configuration

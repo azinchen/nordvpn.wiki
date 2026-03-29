@@ -1,5 +1,3 @@
-# Network Diagnostics Guide
-
 The container includes a built-in diagnostic tool at `/usr/local/bin/network-diagnostic` that provides comprehensive network and VPN status information.
 
 ## Running Diagnostics

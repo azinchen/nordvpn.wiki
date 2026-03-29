@@ -1,5 +1,3 @@
-# Firewall Backends (nft vs legacy)
-
 This image ships **both** `iptables` (nft-backed) and `iptables-legacy` (xtables). At runtime, the entrypoint automatically selects a working backend.
 
 ## Selection Logic

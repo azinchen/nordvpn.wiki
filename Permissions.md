@@ -1,5 +1,3 @@
-# Permissions (PUID / PGID)
-
 The container runs OpenVPN as a dedicated `nordvpn` user and group. You can control the UID and GID of this user with environment variables.
 
 ## Environment Variables

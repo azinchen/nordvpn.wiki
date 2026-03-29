@@ -1,5 +1,3 @@
-# Docker Run Examples
-
 ## Basic Example
 
 ```bash

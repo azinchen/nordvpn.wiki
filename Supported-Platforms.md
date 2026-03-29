@@ -1,5 +1,3 @@
-# Supported Platforms
-
 This image supports multiple CPU architectures. Docker will automatically pull the correct image for your platform.
 
 ## Available Architectures

@@ -1,5 +1,3 @@
-# Troubleshooting
-
 ## Built-in Network Diagnostics
 
 Enable automatic diagnostics on every VPN connection:

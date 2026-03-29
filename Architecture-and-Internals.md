@@ -1,5 +1,3 @@
-# Architecture and Internals
-
 This page describes how the container works internally. Useful for contributors, debugging, and understanding the boot sequence.
 
 ## Boot Sequence

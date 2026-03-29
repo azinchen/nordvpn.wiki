@@ -1,5 +1,3 @@
-# Local Network Access
-
 By default, all traffic is routed through the VPN. To allow access to local services, your LAN, or inter-container networks, you must explicitly define them with the `NETWORK` variable.
 
 ## Finding Your Local Network

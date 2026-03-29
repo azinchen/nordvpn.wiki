@@ -1,5 +1,3 @@
-# Automatic Reconnection
-
 The container supports three reconnection mechanisms: scheduled switching, connection failure handling, and health monitoring.
 
 ## Scheduled Reconnection

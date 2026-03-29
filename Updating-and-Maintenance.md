@@ -1,5 +1,3 @@
-# Updating and Maintenance
-
 When the `vpn` container is restarted — whether due to an image update or a manual restart — every container that uses `network_mode: "service:vpn"` must also be restarted so they reattach to the recreated network namespace.
 
 ## With Docker Compose

@@ -1,5 +1,3 @@
-# FAQ
-
 ## Credentials
 
 **Q: Can I use my regular NordVPN email and password?**

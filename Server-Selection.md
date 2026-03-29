@@ -1,5 +1,3 @@
-# Server Selection
-
 Filter NordVPN servers using location and server criteria.
 
 ## Example

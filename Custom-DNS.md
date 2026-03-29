@@ -1,5 +1,3 @@
-# Custom DNS
-
 By default, the container uses DNS servers pushed by NordVPN's OpenVPN server (typically `103.86.96.100` and `103.86.99.100`). These are NordVPN's own DNS servers and may apply regional filtering — for example, certain domains may be sinkholed when connected through UK exit nodes.
 
 This page covers how to override the DNS servers used inside the VPN tunnel.
