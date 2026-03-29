@@ -9,7 +9,18 @@ Log into [Nord Account Dashboard](https://my.nordaccount.com/) → NordVPN → A
 ## Features
 
 **Q: Does this support WireGuard?**
-No. This container uses OpenVPN only. The `TECHNOLOGY` variable accepts `openvpn_udp` (default) or `openvpn_tcp`.
+No. This container uses OpenVPN only. The `TECHNOLOGY` variable accepts the following values:
+
+| Value | Description | Requires `GROUP`? |
+|-------|-------------|-------------------|
+| `openvpn_udp` | Standard OpenVPN over UDP (default) | No |
+| `openvpn_tcp` | Standard OpenVPN over TCP | No |
+| `openvpn_xor_udp` | Obfuscated OpenVPN over UDP | Yes — `GROUP=legacy_obfuscated_servers` |
+| `openvpn_xor_tcp` | Obfuscated OpenVPN over TCP | Yes — `GROUP=legacy_obfuscated_servers` |
+| `openvpn_dedicated_udp` | Dedicated IP OpenVPN over UDP | Yes — `GROUP=legacy_dedicated_ip` |
+| `openvpn_dedicated_tcp` | Dedicated IP OpenVPN over TCP | Yes — `GROUP=legacy_dedicated_ip` |
+
+> **Note:** Other OpenVPN technologies listed in the NordVPN API (`openvpn_udp_v6`, `openvpn_tcp_v6`, `openvpn_udp_tls_crypt`, `openvpn_tcp_tls_crypt`) have no servers assigned and will not work. Non-OpenVPN technologies (IKEv2, WireGuard, SOCKS, etc.) are not supported by this container.
 
 **Q: Can I use port forwarding / access services from the internet?**
 No. NordVPN does not support inbound port forwarding. You can only access services from your LAN by publishing ports on the VPN container and setting `NETWORK` to include your LAN CIDR.
