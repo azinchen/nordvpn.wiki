@@ -10,6 +10,7 @@ If you're new, start with the [README](https://github.com/azinchen/nordvpn#readm
 
 ### Configuration
 - **[Server Selection](Server-Selection)** — Filter by country, city, group, or specific server hostname
+- **[Technologies](Technologies)** — Supported OpenVPN technologies including XOR obfuscation
 - **[IPv6 Configuration](IPv6-Configuration)** — Prevent IPv6 leaks with daemon, container, or host-level options
 - **[Automatic Reconnection](Automatic-Reconnection)** — Scheduled reconnection, failure handling, and health monitoring
 - **[Local Network Access](Local-Network-Access)** — Allow LAN and inter-container traffic through the firewall

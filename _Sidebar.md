@@ -2,6 +2,7 @@
 
 **Configuration**
 - [Server Selection](Server-Selection)
+- [Technologies](Technologies)
 - [IPv6 Configuration](IPv6-Configuration)
 - [Automatic Reconnection](Automatic-Reconnection)
 - [Local Network Access](Local-Network-Access)

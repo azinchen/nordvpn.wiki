@@ -9,7 +9,9 @@ Log into [Nord Account Dashboard](https://my.nordaccount.com/) → NordVPN → A
 ## Features
 
 **Q: Does this support WireGuard?**
-No. This container uses OpenVPN only. The `TECHNOLOGY` variable accepts the following values:
+No. This container uses OpenVPN only. See [Technologies](Technologies) for the full list of supported values.
+
+The `TECHNOLOGY` variable accepts the following values:
 
 | Value | Description | Requires `GROUP`? |
 |-------|-------------|-------------------|
