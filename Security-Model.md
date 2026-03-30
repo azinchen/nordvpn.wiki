@@ -47,6 +47,7 @@ The `init-firewall` service then:
 
 When OpenVPN connects:
 - The VPN server IP/port gets a temporary rule in the `VPN-SERVER` chain
+- For XOR technologies, multiple rules are added (one per `remote` port — see [Technologies](Technologies) for port lists)
 - When the connection drops, `svc-nordvpn/finish` flushes that chain
 
 ## Security Notes

@@ -173,3 +173,41 @@ services:
 - Use `depends_on` to ensure the VPN starts before dependent services.
 - Services that should **not** use the VPN can use `network_mode: host` or a separate Docker network.
 - When the VPN container restarts, all dependent containers must also be restarted. See [Updating and Maintenance](Updating-and-Maintenance).
+
+## XOR Obfuscation Setup
+
+Use XOR obfuscation to bypass deep packet inspection (DPI) on networks that block standard OpenVPN traffic. See [Technologies](Technologies) for details.
+
+```yaml
+version: "3.8"
+services:
+  vpn:
+    image: azinchen/nordvpn:latest
+    container_name: nordvpn
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun
+    environment:
+      - USER=service_username
+      - PASS=service_password
+      - TECHNOLOGY=openvpn_xor_tcp
+      - GROUP=legacy_obfuscated_servers
+      - COUNTRY=Netherlands;DE
+      - RECREATE_VPN_CRON=0 */6 * * *
+      - CHECK_CONNECTION_CRON=*/5 * * * *
+      - NETWORK=192.168.1.0/24
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  app:
+    image: nginx:alpine
+    container_name: webapp
+    network_mode: "service:vpn"
+    depends_on:
+      - vpn
+    restart: unless-stopped
+```
+
+> **Note:** `GROUP=legacy_obfuscated_servers` is required — without it, no XOR servers will be returned. Not all countries have obfuscated servers.

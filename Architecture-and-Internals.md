@@ -53,13 +53,18 @@ Location: `/usr/local/bin/vpn-config`
 6. Applies `RANDOM_TOP` if set
 7. Writes selected server's OpenVPN config to disk
 
+For XOR technologies (`openvpn_xor_*`), the script also:
+- Generates multiple `remote` lines from the XOR port list (with `remote-random`)
+- Adds the `scramble obfuscate` directive with the XOR pre-shared key
+- Swaps the `<tls-auth>` block with the XOR-specific key from `tls-auth-xor.pem`
+
 ### `svc-nordvpn/run` — OpenVPN launcher
 
 Location: `/etc/s6-overlay/s6-rc.d/svc-nordvpn/run`
 
 1. Calls `vpn-config` to get server configuration
 2. Extracts VPN server IP/port/protocol from the OVPN file
-3. Adds temporary firewall rule in `VPN-SERVER` chain for the server
+3. Adds temporary firewall rules in `VPN-SERVER` chain for every `remote` line (XOR configs have multiple ports)
 4. Appends `--data-ciphers` if not already set
 5. Launches OpenVPN with auth, management port, and nordvpn group
 6. Waits for tun0 interface (up to 60 seconds)
@@ -108,6 +113,7 @@ Located in `/usr/local/share/nordvpn/data/`:
 | `groups.json` | Server group definitions |
 | `technologies.json` | VPN technology definitions |
 | `template.ovpn` | Base OpenVPN configuration template |
+| `tls-auth-xor.pem` | XOR-specific TLS pre-shared key (swapped in at runtime for XOR technologies) |
 
 ## State Files
 
@@ -142,7 +148,7 @@ INPUT chain:  ACCEPT lo → ACCEPT ESTABLISHED,RELATED → [NETWORK CIDRs] → D
 OUTPUT chain: ACCEPT lo → ACCEPT ESTABLISHED,RELATED → VPN-SERVER → [NETWORK CIDRs] → ACCEPT tun0 → [NORDVPNAPI IPs] → DROP
 FORWARD chain: ACCEPT ESTABLISHED,RELATED → ACCEPT tun0 → DROP
 
-VPN-SERVER chain: [temporary rule for current VPN server IP:port]
+VPN-SERVER chain: [temporary rules for current VPN server IP:port(s) — one rule per remote line]
 
 NAT/POSTROUTING: MASQUERADE on tun0
 ```
