@@ -99,6 +99,10 @@ The TLS auth key swap happens automatically. If you see `Connection reset`, chec
 
 Standard OpenVPN uses a single port; XOR uses multiple. Ensure your network allows the required ports (see [Technologies](Technologies)). If all XOR ports are blocked, standard OpenVPN TCP on port 443 may still work since it looks like HTTPS traffic.
 
+### Connection fails with PORT set
+
+Some servers don't accept all declared ports. If `PORT` is set and the connection fails, try a different port or remove `PORT` to let OpenVPN cycle through all available ports automatically.
+
 ## Scheduling
 
 ### Cron jobs not running
