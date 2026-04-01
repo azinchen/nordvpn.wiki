@@ -48,15 +48,7 @@ environment:
 
 Without the `GROUP`, the NordVPN API returns no servers and connection will fail.
 
-### How it works
-
-The container includes an OpenVPN binary built from source with the Tunnelblick XOR patches applied. When an XOR technology is selected, `vpn-config` automatically:
-
-1. **Generates multiple `remote` lines** — XOR servers accept connections on several non-standard ports, and OpenVPN cycles through them with `remote-random`
-2. **Adds the `scramble obfuscate` directive** with the XOR pre-shared key
-3. **Swaps the TLS authentication key** — XOR servers use a different `<tls-auth>` key than standard servers
-
-All of this is transparent; just set `TECHNOLOGY` and `GROUP`.
+All of this is transparent; just set `TECHNOLOGY` and `GROUP`. See [Architecture and Internals](Architecture-and-Internals#key-scripts) for implementation details.
 
 ### XOR key override
 
@@ -77,6 +69,19 @@ XOR connections use multiple ports with `remote-random`:
 | XOR UDP | 53, 1194, 1198, 1214, 1215, 1216, 2231 |
 
 The firewall automatically opens pinholes for all configured remote ports. Using common service ports (80, 443, 53) helps bypass port-based blocking.
+
+### Custom port selection
+
+By default, XOR configs include all available ports. To force a specific port, set the `PORT` environment variable:
+
+```yaml
+environment:
+  - TECHNOLOGY=openvpn_xor_tcp
+  - GROUP=legacy_obfuscated_servers
+  - PORT=443
+```
+
+The port must be one the server actually listens on (see table above), otherwise the connection will fail. This also works with standard (non-XOR) technologies to override the default port.
 
 ## Dedicated IP (`openvpn_dedicated_udp` / `openvpn_dedicated_tcp`)
 
@@ -102,18 +107,3 @@ The NordVPN API lists several other OpenVPN technology identifiers that have **n
 | `openvpn_tcp_tls_crypt` | No servers |
 
 Non-OpenVPN technologies (`ikev2`, `wireguard_udp`, `socks`, `proxy`, etc.) are not compatible with this container.
-
-## Troubleshooting
-
-**No servers found:**
-- Verify `GROUP` is set correctly for XOR and Dedicated IP technologies
-- Check that NordVPN has obfuscated/dedicated servers in your selected `COUNTRY`
-- Not all countries have obfuscated servers — try without `COUNTRY` first
-
-**Connection reset (XOR):**
-- The TLS auth key swap happens automatically. If you see `Connection reset`, check the logs for TLS errors
-- Try the other protocol (`xor_tcp` ↔ `xor_udp`)
-
-**Connection timeout:**
-- Standard OpenVPN uses a single port; XOR uses multiple. Ensure your network allows the required ports (see table above)
-- If all XOR ports are blocked, standard OpenVPN TCP on port 443 may still work since it looks like HTTPS traffic

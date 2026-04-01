@@ -44,11 +44,4 @@ services:
       - PGID=1000
 ```
 
-## How It Works
-
-During container startup, the `init-adduser` service:
-1. Checks the current UID/GID of the `nordvpn` user
-2. If they don't match `PUID`/`PGID`, updates them with `usermod`/`groupmod`
-3. The credentials file (`/run/xt/auth`) is then created with ownership set to `nordvpn:nordvpn`
-
-This runs before OpenVPN starts, so the VPN process inherits the correct identity.
+For implementation details, see [Architecture and Internals](Architecture-and-Internals#boot-sequence).

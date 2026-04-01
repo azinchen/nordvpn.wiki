@@ -24,10 +24,19 @@ entrypoint (container start)
 Location: `/usr/local/bin/entrypoint`
 
 1. Detects kernel version
-2. Tests nft and legacy iptables backends by toggling a chain policy
-3. Exports selected backends (`IPT`, `IP6T`) to `/run/xt/backend.env`
-4. Sets `INPUT`, `OUTPUT`, `FORWARD` to `DROP` on both IPv4 and IPv6
-5. Allows loopback traffic
+2. Tests nft and legacy iptables backends by toggling a chain policy (`DROP` ↔ `ACCEPT` on `OUTPUT`)
+3. If preferred backend fails, tests the fallback
+4. If legacy is selected and nft tables already contain rules, flushes nft tables to avoid mixed stacks
+5. Exports selected backends (`IPT`, `IP6T`) to `/run/xt/backend.env`
+6. Sets `INPUT`, `OUTPUT`, `FORWARD` to `DROP` on both IPv4 and IPv6
+7. Allows loopback traffic
+
+Backend preference by kernel:
+
+| Kernel version | Preferred backend | Fallback |
+|---------------|-------------------|----------|
+| ≥ 4.18 | nft (`iptables`) | legacy (`iptables-legacy`) |
+| < 4.18 | legacy (`iptables-legacy`) | nft (`iptables`) |
 
 ### `backend-functions` — Shared utilities
 
@@ -140,6 +149,34 @@ Used internally by:
 - `svc-nordvpn/finish` — sends SIGTERM for graceful shutdown
 
 Authentication flow: the `mgmt_cmd()` function connects via netcat, sends the password, waits for the prompt, sends the command, then quits.
+
+## Firewall Build Phases
+
+### Phase 1 — Entrypoint (default-deny)
+
+The `entrypoint` script runs first and:
+- Selects the iptables backend (nft or legacy — see [Firewall Backends](Firewall-Backends))
+- Sets `INPUT`, `OUTPUT`, and `FORWARD` policies to `DROP` on both IPv4 and IPv6
+- Allows loopback traffic (required for inter-process communication)
+
+At this point, **all network traffic is blocked**.
+
+### Phase 2 — init-firewall (allow VPN + exceptions)
+
+The `init-firewall` service then:
+- Detects the Docker network (eth0 subnet and gateway)
+- Enables connection tracking (ESTABLISHED/RELATED)
+- Sets up MASQUERADE on the tun0 (VPN) interface
+- Creates a `VPN-SERVER` chain for temporary per-connection rules
+- Adds NordVPN API IP exceptions (TCP/443 only) from `NORDVPNAPI_IP`
+- If `NETWORK` is set, adds static routes and bidirectional allow rules for those CIDRs
+
+### Phase 3 — svc-nordvpn (per-connection pinhole)
+
+When OpenVPN connects:
+- The VPN server IP/port gets a temporary rule in the `VPN-SERVER` chain
+- For XOR technologies, multiple rules are added (one per `remote` port — see [Technologies](Technologies) for port lists)
+- When the connection drops, `svc-nordvpn/finish` flushes that chain
 
 ## Firewall Chain Structure
 

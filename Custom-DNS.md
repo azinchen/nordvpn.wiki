@@ -40,8 +40,6 @@ services:
 - `--dhcp-option DNS 1.1.1.1` — injects Cloudflare DNS as a client-side option
 - The `up.sh` script reads these options and writes them to `/etc/resolv.conf`
 
-> Quoted arguments in `OPENVPN_OPTS` (like `--pull-filter ignore "dhcp-option DNS"`) are fully supported since [v5.3.0](https://github.com/azinchen/nordvpn/releases/tag/v5.3.0). See [OpenVPN Options](OpenVPN-Options) for details.
-
 ## Popular DNS Providers
 
 | Provider | Primary | Secondary |

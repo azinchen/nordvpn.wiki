@@ -5,6 +5,7 @@ Filter NordVPN servers using location and server criteria.
 ```bash
 docker run -d --cap-add=NET_ADMIN --device /dev/net/tun \
            -e USER=service_username -e PASS=service_password \
+           -e TECHNOLOGY=openvpn_udp \
            -e COUNTRY="United States;CA;153" \
            -e CITY="New York;2619989;es1234" \
            -e GROUP="Standard VPN servers" \
@@ -71,13 +72,4 @@ Without the matching group, the API returns no servers and the connection fails.
 
 See [Technologies](Technologies) for full details.
 
-## How It Works Internally
-
-The `vpn-config` script:
-1. Resolves country/city/group names to IDs using local JSON data files
-2. Builds an API query combining technology + group + location filters
-3. Fetches the server list from NordVPN's API (using pinned IPs, no DNS)
-4. Detects specific server hostnames and gives them priority (`load=0`)
-5. Applies sorting logic based on whether multiple locations were specified
-6. Displays the full server list with load percentages and locations
-7. Writes the selected server's OpenVPN config to disk
+For implementation details, see [Architecture and Internals](Architecture-and-Internals#key-scripts).

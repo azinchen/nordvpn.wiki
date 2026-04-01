@@ -93,14 +93,3 @@ environment:
 ```
 
 > **Note:** Do not quote the value in compose `environment:` list syntax. Multiple flags are space-separated as a single string.
-
-## Quoted Arguments
-
-Since [v5.3.0](https://github.com/azinchen/nordvpn/releases/tag/v5.3.0), `OPENVPN_OPTS` correctly preserves quoted arguments. This is important for options like `--pull-filter` that take multi-word values:
-
-```yaml
-environment:
-  - OPENVPN_OPTS=--pull-filter ignore "dhcp-option DNS" --dhcp-option DNS 1.1.1.1
-```
-
-The quoted string `"dhcp-option DNS"` is passed to OpenVPN as a single argument. See [Custom DNS](Custom-DNS) for a full example.

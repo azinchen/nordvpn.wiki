@@ -20,35 +20,7 @@ This page describes the container's firewall behavior, kill switch, and network 
 3. **VPN path:** If VPN is **up** and traffic is not an exception, allow only via the VPN interface.
 4. **Default-deny:** Otherwise, block.
 
-## How the Firewall Is Built
-
-The firewall is assembled in two phases:
-
-### Phase 1 — Entrypoint (default-deny)
-
-The `entrypoint` script runs first and:
-- Selects the iptables backend (nft or legacy — see [Firewall Backends](Firewall-Backends))
-- Sets `INPUT`, `OUTPUT`, and `FORWARD` policies to `DROP` on both IPv4 and IPv6
-- Allows loopback traffic (required for inter-process communication)
-
-At this point, **all network traffic is blocked**.
-
-### Phase 2 — init-firewall (allow VPN + exceptions)
-
-The `init-firewall` service then:
-- Detects the Docker network (eth0 subnet and gateway)
-- Enables connection tracking (ESTABLISHED/RELATED)
-- Sets up MASQUERADE on the tun0 (VPN) interface
-- Creates a `VPN-SERVER` chain for temporary per-connection rules
-- Adds NordVPN API IP exceptions (TCP/443 only) from `NORDVPNAPI_IP`
-- If `NETWORK` is set, adds static routes and bidirectional allow rules for those CIDRs
-
-### Phase 3 — svc-nordvpn (per-connection pinhole)
-
-When OpenVPN connects:
-- The VPN server IP/port gets a temporary rule in the `VPN-SERVER` chain
-- For XOR technologies, multiple rules are added (one per `remote` port — see [Technologies](Technologies) for port lists)
-- When the connection drops, `svc-nordvpn/finish` flushes that chain
+For details on how the firewall is built across boot phases, see [Architecture and Internals](Architecture-and-Internals#firewall-build-phases).
 
 ## Security Notes
 

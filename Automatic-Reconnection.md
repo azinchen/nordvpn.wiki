@@ -56,12 +56,7 @@ Use the `CHECK_CONNECTION_*` variables for active health probing:
 | `CHECK_CONNECTION_ATTEMPTS` | `5` | Number of retry attempts |
 | `CHECK_CONNECTION_ATTEMPT_INTERVAL` | `10` | Seconds between retries |
 
-### How it works
-
-1. The `vpn-healthcheck` script sends HTTP HEAD requests to each configured URL
-2. If any URL responds with 2xx/3xx, the check passes
-3. If all URLs fail after all attempts, `vpn-reconnect` is triggered
-4. `vpn-reconnect` stops and restarts the `svc-nordvpn` service, selecting a new server
+For implementation details, see [Architecture and Internals](Architecture-and-Internals#key-scripts).
 
 ## Recommended Setup
 

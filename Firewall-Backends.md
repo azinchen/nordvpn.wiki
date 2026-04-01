@@ -7,15 +7,7 @@ This image ships **both** `iptables` (nft-backed) and `iptables-legacy` (xtables
 | ≥ 4.18 (new) | **nft** (`iptables`) | legacy (`iptables-legacy`) |
 | < 4.18 (old, e.g. 4.4) | **legacy** (`iptables-legacy`) | nft (`iptables`) |
 
-## How It Works
-
-1. The entrypoint detects the kernel version
-2. It attempts to toggle a chain policy (`DROP` ↔ `ACCEPT`) on `OUTPUT` using the preferred backend
-3. If the toggle succeeds, that backend is selected
-4. If it fails, the fallback backend is tested the same way
-5. If legacy is selected and nft tables already contain rules in the network namespace, the entrypoint flushes nft tables **once** to avoid mixed stacks
-
-The selected backends are exported as `IPT` (IPv4) and `IP6T` (IPv6) to `/run/xt/backend.env`, which all other scripts source.
+For implementation details, see [Architecture and Internals](Architecture-and-Internals#entrypoint--backend-selection--default-deny).
 
 ## Log Output
 
