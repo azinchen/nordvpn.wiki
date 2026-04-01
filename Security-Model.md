@@ -20,8 +20,6 @@ This page describes the container's firewall behavior, kill switch, and network 
 3. **VPN path:** If VPN is **up** and traffic is not an exception, allow only via the VPN interface.
 4. **Default-deny:** Otherwise, block.
 
-For details on how the firewall is built across boot phases, see [Architecture and Internals](Architecture-and-Internals#firewall-build-phases).
-
 ## Security Notes
 
 ### Kill Switch Limitations
@@ -33,11 +31,9 @@ Because `NETWORK` remains open when the VPN is down, this is **not a strict kill
 ### Credential Exposure
 
 Credentials passed via `USER` and `PASS` environment variables are:
-- Written to `/run/xt/auth` (file mode `0600`, owned by `nordvpn`)
 - Visible via `docker inspect` on the container
 - Visible in the process environment
 
 To reduce exposure:
 - Use a `.env` file with `env_file:` in Docker Compose (keeps credentials out of `docker-compose.yml`)
-- Use [Docker secrets](https://docs.docker.com/engine/swarm/secrets/) in Swarm mode
 - Avoid passing credentials directly on the `docker run` command line (visible in process listings)

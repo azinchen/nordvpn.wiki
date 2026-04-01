@@ -71,5 +71,3 @@ Some technologies require a specific `GROUP` to return servers from the API:
 Without the matching group, the API returns no servers and the connection fails. Standard technologies (`openvpn_udp`, `openvpn_tcp`) work with any group or no group at all.
 
 See [Technologies](Technologies) for full details.
-
-For implementation details, see [Architecture and Internals](Architecture-and-Internals#key-scripts).

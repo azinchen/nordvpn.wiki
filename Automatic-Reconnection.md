@@ -56,8 +56,6 @@ Use the `CHECK_CONNECTION_*` variables for active health probing:
 | `CHECK_CONNECTION_ATTEMPTS` | `5` | Number of retry attempts |
 | `CHECK_CONNECTION_ATTEMPT_INTERVAL` | `10` | Seconds between retries |
 
-For implementation details, see [Architecture and Internals](Architecture-and-Internals#key-scripts).
-
 ## Recommended Setup
 
 For most users, combining scheduled reconnection with health monitoring provides robust connectivity:

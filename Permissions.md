@@ -43,5 +43,3 @@ services:
       - PUID=1000
       - PGID=1000
 ```
-
-For implementation details, see [Architecture and Internals](Architecture-and-Internals#boot-sequence).

@@ -48,7 +48,7 @@ environment:
 
 Without the `GROUP`, the NordVPN API returns no servers and connection will fail.
 
-All of this is transparent; just set `TECHNOLOGY` and `GROUP`. See [Architecture and Internals](Architecture-and-Internals#key-scripts) for implementation details.
+All of this is transparent; just set `TECHNOLOGY` and `GROUP`.
 
 ### XOR key override
 

@@ -7,8 +7,6 @@ This image ships **both** `iptables` (nft-backed) and `iptables-legacy` (xtables
 | ≥ 4.18 (new) | **nft** (`iptables`) | legacy (`iptables-legacy`) |
 | < 4.18 (old, e.g. 4.4) | **legacy** (`iptables-legacy`) | nft (`iptables`) |
 
-For implementation details, see [Architecture and Internals](Architecture-and-Internals#entrypoint--backend-selection--default-deny).
-
 ## Log Output
 
 On newer kernels:
