@@ -152,3 +152,20 @@ docker exec vpn cat /run/xt/nordvpn.ovpn
 # Check environment
 docker exec vpn env | sort
 ```
+
+## Technologies
+
+### No servers found with XOR or Dedicated IP technology
+
+**Check:**
+- Verify `GROUP` is set correctly (`legacy_obfuscated_servers` for XOR, `legacy_dedicated_ip` for Dedicated IP)
+- Check that NordVPN has obfuscated/dedicated servers in your selected `COUNTRY`
+- Not all countries have obfuscated servers — try without `COUNTRY` first
+
+### Connection reset with XOR
+
+The TLS auth key swap happens automatically. If you see `Connection reset`, check the logs for TLS errors. Try the other protocol (`xor_tcp` ↔ `xor_udp`).
+
+### Connection timeout with XOR
+
+Standard OpenVPN uses a single port; XOR uses multiple. Ensure your network allows the required ports (see [Technologies](Technologies)). If all XOR ports are blocked, standard OpenVPN TCP on port 443 may still work since it looks like HTTPS traffic.
