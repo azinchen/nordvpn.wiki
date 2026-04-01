@@ -2,6 +2,7 @@
 
 **Configuration**
 - [Server Selection](Server-Selection)
+- [Server Groups](Server-Groups)
 - [Technologies](Technologies)
 - [IPv6 Configuration](IPv6-Configuration)
 - [Automatic Reconnection](Automatic-Reconnection)

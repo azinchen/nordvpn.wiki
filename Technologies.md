@@ -93,7 +93,7 @@ environment:
   - GROUP=legacy_dedicated_ip
 ```
 
-> **Note:** Without an active Dedicated IP subscription, the API returns no servers.
+> **Note:** The API returns Dedicated IP servers regardless of your subscription status, but you need an active Dedicated IP add-on for your NordVPN account to successfully authenticate and use these servers.
 
 ## Unsupported Technologies
 

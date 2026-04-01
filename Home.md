@@ -10,6 +10,7 @@ If you're new, start with the [README](https://github.com/azinchen/nordvpn#readm
 
 ### Configuration
 - **[Server Selection](Server-Selection)** — Filter by country, city, group, or specific server hostname
+- **[Server Groups](Server-Groups)** — Specialty server groups: Double VPN, Onion Over VPN, P2P, obfuscated, dedicated IP, and regional filters
 - **[Technologies](Technologies)** — Supported OpenVPN technologies including XOR obfuscation
 - **[IPv6 Configuration](IPv6-Configuration)** — Prevent IPv6 leaks with daemon, container, or host-level options
 - **[Automatic Reconnection](Automatic-Reconnection)** — Scheduled reconnection, failure handling, and health monitoring
