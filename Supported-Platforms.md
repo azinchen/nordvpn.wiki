@@ -9,9 +9,7 @@ This image supports multiple CPU architectures. Docker will automatically pull t
 | `arm/v6` | ARM v6 |
 | `arm/v7` | ARM v7 (Raspberry Pi 2/3) |
 | `arm64` | 64-bit ARM (Raspberry Pi 4/5, Apple M1) |
-| `ppc64le` | PowerPC 64-bit LE |
 | `riscv64` | 64-bit RISC-V |
-| `s390x` | IBM System z |
 
 ## Automatic Architecture Detection
 
