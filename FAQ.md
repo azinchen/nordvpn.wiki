@@ -71,4 +71,12 @@ Generally yes, but some NAS devices have older kernels or limited iptables suppo
 **Q: What's the difference between Docker Hub and GHCR images?**
 They are identical. Use whichever registry is more convenient: `azinchen/nordvpn` (Docker Hub) or `ghcr.io/azinchen/nordvpn` (GitHub Container Registry).
 
+## Logs & Messages
+
+**Q: I see `DEPRECATED OPTION: --persist-key option ignored` and `--fast-io option ignored` in the logs. Is something wrong?**
+No. These are harmless, cosmetic notices from newer OpenVPN versions. Both options are set in the bundled `.ovpn` config template; modern OpenVPN no longer needs them (keys are always persisted now, and `--fast-io` was removed), so it simply ignores them and prints the notice. Your connection is unaffected.
+
+**Q: Can I silence these deprecation notices with `OPENVPN_OPTS`?**
+No. They originate from options inside the config file, and OpenVPN has no command-line flag to unset a config option (`--pull-filter` only affects options *pushed by the server*). The only way to hide them would be lowering verbosity with `--verb 0`/`--verb 1`, but that also suppresses useful connection status and error messages, so it is not recommended. Leave the notices as-is — they are safe to ignore.
+
 
