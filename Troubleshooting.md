@@ -21,7 +21,7 @@ environment:
   - RECREATE_VPN_CRON=0 */6 * * *
 ```
 
-See [Automatic Reconnection](Automatic-Reconnection) for details.
+See [Automatic Reconnection](Automatic-Reconnection#connection-health-monitoring) for details.
 
 ### VPN appears running but traffic is blocked
 
@@ -97,7 +97,7 @@ The TLS auth key swap happens automatically. If you see `Connection reset`, chec
 
 ### Connection timeout with XOR
 
-Standard OpenVPN uses a single port; XOR uses multiple. Ensure your network allows the required ports (see [Technologies](Technologies)). If all XOR ports are blocked, standard OpenVPN TCP on port 443 may still work since it looks like HTTPS traffic.
+Standard OpenVPN uses a single port; XOR uses multiple. Ensure your network allows the required ports (see [Technologies](Technologies#multi-port-behavior)). If all XOR ports are blocked, standard OpenVPN TCP on port 443 may still work since it looks like HTTPS traffic.
 
 ### Connection fails with PORT set
 

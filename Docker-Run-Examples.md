@@ -48,7 +48,7 @@ docker run -d --name api-service --net=container:vpn \
 
 ## XOR Obfuscation Example
 
-Use XOR obfuscation to bypass deep packet inspection. See [Technologies](Technologies) for details.
+Use XOR obfuscation to bypass deep packet inspection. See [Technologies](Technologies#xor-obfuscated-openvpn-openvpn_xor_udp--openvpn_xor_tcp) for details.
 
 ```bash
 docker run -d --name vpn \

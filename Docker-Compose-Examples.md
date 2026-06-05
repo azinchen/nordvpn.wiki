@@ -172,11 +172,11 @@ services:
 - **Ports must be published on the VPN container**, not on application containers using `network_mode: "service:vpn"`.
 - Use `depends_on` to ensure the VPN starts before dependent services.
 - Services that should **not** use the VPN can use `network_mode: host` or a separate Docker network.
-- When the VPN container restarts, all dependent containers must also be restarted. See [Updating and Maintenance](Updating-and-Maintenance).
+- When the VPN container restarts, all dependent containers must also be restarted. See [Updating and Maintenance](Updating-and-Maintenance#why-dependent-containers-must-restart).
 
 ## XOR Obfuscation Setup
 
-Use XOR obfuscation to bypass deep packet inspection (DPI) on networks that block standard OpenVPN traffic. See [Technologies](Technologies) for details.
+Use XOR obfuscation to bypass deep packet inspection (DPI) on networks that block standard OpenVPN traffic. See [Technologies](Technologies#xor-obfuscated-openvpn-openvpn_xor_udp--openvpn_xor_tcp) for details.
 
 ```yaml
 version: "3.8"

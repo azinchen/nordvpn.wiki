@@ -9,7 +9,7 @@ Log into [Nord Account Dashboard](https://my.nordaccount.com/) → NordVPN → A
 ## Features
 
 **Q: Does this support WireGuard?**
-No. This container uses OpenVPN only. See [Technologies](Technologies) for the full list of supported values.
+No. This container uses OpenVPN only. See [Technologies](Technologies#supported-technologies) for the full list of supported values.
 
 The `TECHNOLOGY` variable accepts the following values:
 
@@ -47,13 +47,13 @@ The container applies an IPv6 firewall (default DROP), but does not route IPv6 t
 ## Operations
 
 **Q: Why do my app containers lose network after VPN restarts?**
-Containers sharing the VPN's network namespace reference the old namespace after a restart. You must restart them too. See [Updating and Maintenance](Updating-and-Maintenance).
+Containers sharing the VPN's network namespace reference the old namespace after a restart. You must restart them too. See [Updating and Maintenance](Updating-and-Maintenance#why-dependent-containers-must-restart).
 
 **Q: How often should I reconnect?**
 Every 4–8 hours is common. Use `RECREATE_VPN_CRON` for scheduled switching and `CHECK_CONNECTION_CRON` for health monitoring. See [Automatic Reconnection](Automatic-Reconnection).
 
 **Q: What happens if the VPN drops?**
-The kill switch blocks all traffic except `NETWORK` CIDRs and NordVPN API IPs. If health monitoring is configured, the container will automatically reconnect. See [Security Model](Security-Model).
+The kill switch blocks all traffic except `NETWORK` CIDRs and NordVPN API IPs. If health monitoring is configured, the container will automatically reconnect. See [Security Model](Security-Model#traffic-control--kill-switch).
 
 ## Permissions
 

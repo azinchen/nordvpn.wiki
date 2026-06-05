@@ -123,7 +123,7 @@ environment:
 
 **Requires** an XOR technology (`openvpn_xor_udp` or `openvpn_xor_tcp`). Standard OpenVPN technologies will return no servers from this group.
 
-See [Technologies](Technologies) for XOR-specific details including multi-port behavior and custom port selection.
+See [Technologies](Technologies#xor-obfuscated-openvpn-openvpn_xor_udp--openvpn_xor_tcp) for XOR-specific details including multi-port behavior and custom port selection.
 
 ## Dedicated IP (`legacy_dedicated_ip`)
 
