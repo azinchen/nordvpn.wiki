@@ -1,7 +1,6 @@
 ## Simple VPN + Application Setup
 
 ```yaml
-version: "3.8"
 services:
   vpn:
     image: azinchen/nordvpn:latest
@@ -49,7 +48,6 @@ services:
 ## Advanced Setup with Local Access
 
 ```yaml
-version: "3.8"
 services:
   vpn:
     image: azinchen/nordvpn:latest
@@ -127,7 +125,6 @@ services:
 ## Web Proxy Setup
 
 ```yaml
-version: "3.8"
 services:
   vpn:
     image: azinchen/nordvpn:latest
@@ -179,7 +176,6 @@ services:
 Use XOR obfuscation to bypass deep packet inspection (DPI) on networks that block standard OpenVPN traffic. See [Technologies](Technologies#xor-obfuscated-openvpn-openvpn_xor_udp--openvpn_xor_tcp) for details.
 
 ```yaml
-version: "3.8"
 services:
   vpn:
     image: azinchen/nordvpn:latest
