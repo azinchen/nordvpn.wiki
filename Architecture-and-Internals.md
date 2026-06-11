@@ -124,6 +124,8 @@ Located in `/usr/local/share/nordvpn/data/`:
 | `template.ovpn` | Base OpenVPN configuration template |
 | `tls-auth-xor.pem` | XOR-specific TLS pre-shared key (swapped in at runtime for XOR technologies) |
 
+> **Origin of these files:** They are generated from NordVPN's own published material, not maintained by hand. The JSON files (`countries.json`, `groups.json`, `technologies.json`) come from the NordVPN public API (`https://api.nordvpn.com/`), and `template.ovpn` / `tls-auth-xor.pem` are derived from the official OpenVPN configuration files NordVPN distributes (`https://downloads.nordcdn.com/configs/`). The `.ovpn` template keeps NordVPN's settings, embedded CA certificate and `tls-auth` static key, with placeholders (`__PROTOCOL__`, `__REMOTES__`, `__SCRAMBLE__`, `__X509_NAME__`) that `vpn-config` substitutes at runtime. All of these are refreshed automatically by the [`maintenance-updates`](https://github.com/azinchen/nordvpn/actions/workflows/maintenance-updates.yml) GitHub Actions workflow, which opens a pull request when NordVPN changes its certificates, static key, API schema, or recommended options. **Do not edit them by hand** — manual changes are overwritten the next time the workflow runs.
+
 ## State Files
 
 | Path | Purpose |

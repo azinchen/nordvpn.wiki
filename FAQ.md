@@ -79,4 +79,17 @@ No. These are harmless, cosmetic notices from newer OpenVPN versions. Both optio
 **Q: Can I silence these deprecation notices with `OPENVPN_OPTS`?**
 No. They originate from options inside the config file, and OpenVPN has no command-line flag to unset a config option (`--pull-filter` only affects options *pushed by the server*). The only way to hide them would be lowering verbosity with `--verb 0`/`--verb 1`, but that also suppresses useful connection status and error messages, so it is not recommended. Leave the notices as-is — they are safe to ignore.
 
+**Q: I see `DEPRECATED OPTION: --cipher set to 'AES-256-CBC' but missing in --data-ciphers (DEFAULT). OpenVPN ignores --cipher for cipher negotiations.` in the logs. Is something wrong?**
+No. This is a cosmetic notice. NordVPN's `.ovpn` template sets `cipher AES-256-CBC`, but modern OpenVPN (2.5+) negotiates the data cipher with the server instead of using the legacy `--cipher` value. The server selects a strong cipher (you'll see `Data Channel: cipher 'AES-256-GCM'` later in the log), so the connection is unaffected and the warning can be safely ignored.
+
+**Q: How do I disable the `--cipher ... missing in --data-ciphers` warning?**
+Set `--data-ciphers` via `OPENVPN_OPTS` and include the legacy `AES-256-CBC` cipher so the value from the config is no longer reported as missing. For example:
+
+```yaml
+environment:
+  - OPENVPN_OPTS=--data-ciphers AES-256-GCM:AES-128-GCM:CHACHA20-POLY1305:AES-256-CBC
+```
+
+Keep `AES-256-GCM` (and optionally the others) first so the strong cipher is still preferred during negotiation; appending `AES-256-CBC` only suppresses the notice. This is purely cosmetic — the negotiated cipher does not change.
+
 
