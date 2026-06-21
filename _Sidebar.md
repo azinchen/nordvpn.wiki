@@ -7,6 +7,7 @@
 - [IPv6 Configuration](IPv6-Configuration)
 - [Automatic Reconnection](Automatic-Reconnection)
 - [Local Network Access](Local-Network-Access)
+- [VPN Gateway Mode](VPN-Gateway-Mode)
 - [OpenVPN Options](OpenVPN-Options)
 - [Custom DNS](Custom-DNS)
 - [Permissions](Permissions)
