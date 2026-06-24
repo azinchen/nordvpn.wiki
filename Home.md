@@ -2,6 +2,8 @@
 
 Welcome to the wiki for the **NordVPN OpenVPN Docker Container**. This wiki provides detailed configuration guides, examples, and troubleshooting information beyond what's covered in the [README](https://github.com/azinchen/nordvpn#readme).
 
+> **Looking for WireGuard?** This has a sibling project, [**azinchen/nordvpn-wg**](https://github.com/azinchen/nordvpn-wg) — the same auto-routing NordVPN container over WireGuard (NordLynx). See its [wiki](https://github.com/azinchen/nordvpn-wg/wiki) for WireGuard-specific guides.
+
 ## Getting Started
 
 If you're new, start with the [README](https://github.com/azinchen/nordvpn#readme) for a quick-start guide, then explore the pages below for advanced configuration.
