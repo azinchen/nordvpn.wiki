@@ -56,6 +56,22 @@ Use the `CHECK_CONNECTION_*` variables for active health probing:
 | `CHECK_CONNECTION_ATTEMPTS` | `5` | Number of retry attempts |
 | `CHECK_CONNECTION_ATTEMPT_INTERVAL` | `10` | Seconds between retries |
 
+## Docker Health Status
+
+The image ships a Docker [`HEALTHCHECK`](https://docs.docker.com/reference/dockerfile/#healthcheck) that reports the container's health (`healthy` / `unhealthy`) to Docker, Compose `depends_on: condition: service_healthy`, Swarm/Kubernetes, and monitoring or autoheal sidecars. It is **observational only** — it never reconnects. Active recovery is handled separately by `CHECK_CONNECTION_*`, `OPENVPN_OPTS` ping options, and `RECREATE_VPN_CRON`.
+
+It is **opt-in**: while disabled (the default) the probe always reports healthy without testing anything. Set `HEALTHCHECK_ENABLED=true` to activate it.
+
+```bash
+-e HEALTHCHECK_ENABLED=true
+```
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `HEALTHCHECK_ENABLED` | `false` | Enable the Docker `HEALTHCHECK` probe. When disabled, the container always reports healthy. |
+
+When enabled, the probe checks that the `tun0` interface exists and that a single short request to `CHECK_CONNECTION_URL` succeeds. The probe runs every 60s with a 60s start period and 3 retries before the container is marked `unhealthy`; unlike the cron `CHECK_CONNECTION_*` check it performs no retry loop of its own and never triggers a reconnect.
+
 ## Recommended Setup
 
 For most users, combining scheduled reconnection with health monitoring provides robust connectivity:
