@@ -42,7 +42,7 @@ The routing decision happens before the downstream container's own SNAT, so the 
 
 ## Docker Compose Example
 
-Routing an [ocserv](https://github.com/azinchen/ocserv) VPN server's clients out through NordVPN:
+Routing an [ocserv](https://github.com/azinchen/ocserv-server) VPN server's clients out through NordVPN:
 
 ```yaml
 networks:
@@ -71,7 +71,7 @@ services:
     restart: unless-stopped
 
   ocserv:
-    image: azinchen/ocserv:latest
+    image: azinchen/ocserv-server:latest
     cap_add:
       - NET_ADMIN
     devices:
