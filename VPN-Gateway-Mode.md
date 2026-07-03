@@ -73,7 +73,7 @@ services:
     environment:
       - VPN_SUBNET=10.20.0.0/24              # address pool handed to OpenConnect clients
       - VPN_GATEWAY=172.28.0.2               # route those clients out via the nordvpn gateway
-      - IPV6_FORWARD=0                        # upstream is IPv4-only: disable IPv6 to avoid leaks
+      - IPV6_FORWARD=0                       # upstream is IPv4-only: disable IPv6 to avoid leaks
       - IPV6_NAT=0
     networks:
       vpnnet:
