@@ -5,7 +5,7 @@
 **Symptoms:** Container starts but OpenVPN never establishes a tunnel.
 
 **Check:**
-1. **Credentials:** Verify you're using **service credentials**, not regular NordVPN login. See the [Getting Service Credentials](https://github.com/azinchen/nordvpn#getting-service-credentials) section in the README.
+1. **Credentials:** Verify you're using **service credentials** (or a valid access token via `TOKEN`), not regular NordVPN login. See the [Getting Service Credentials](https://github.com/azinchen/nordvpn#getting-service-credentials) section in the README.
 2. **Logs:** `docker logs vpn` — look for auth errors or connection timeouts.
 3. **API access:** The container needs HTTPS access to NordVPN API IPs during bootstrap. If running behind a corporate proxy/firewall, ensure TCP/443 to the `NORDVPNAPI_IP` addresses is allowed.
 4. **TUN device:** Ensure `--device /dev/net/tun` is set and the device exists on the host.
@@ -54,6 +54,14 @@ See [Automatic Reconnection](Automatic-Reconnection#connection-health-monitoring
 
 Docker subnets are **not** auto-allowed. If inter-container communication is needed, include Docker's subnet too.
 
+### Only some NETWORK subnets are reachable
+
+**Symptoms:** With multiple CIDRs in `NETWORK` (or `FORWARD_FROM`), only the first one works; `docker exec vpn ip route` is missing routes for the others.
+
+**Cause:** Older releases did not trim whitespace in list values, so `NETWORK="10.10.0.0/16; 10.20.0.0/16"` (note the space after `;`) silently skipped every value after the first separator. Current images ignore whitespace around separators and log a warning when a route cannot be added.
+
+**Fix:** Update to the latest image, or remove the spaces after `;`/`,`.
+
 ### DNS leaks
 
 **Symptoms:** DNS queries go through your ISP instead of the VPN tunnel.
@@ -79,7 +87,7 @@ Docker subnets are **not** auto-allowed. If inter-container communication is nee
 
 **Check:**
 1. **NET_ADMIN capability:** Ensure `--cap-add=NET_ADMIN` is set.
-2. **Kernel compatibility:** The container auto-detects nft vs legacy. Check logs for `[ENTRYPOINT] Using IPv4 backend:` to see which was selected.
+2. **Kernel compatibility:** The container auto-detects nft vs legacy. Check logs for `[ENTRYPOINT] Using iptables backend:` to see which was selected.
 3. **Host iptables modules:** Some minimal hosts (e.g., certain NAS devices) may lack required kernel modules.
 
 ## Technologies
@@ -145,11 +153,11 @@ Key log messages:
 
 | Log message | Meaning |
 |------------|---------|
-| `[ENTRYPOINT] Using IPv4 backend: ...` | Firewall backend selected |
-| `[VPN-CONFIG] Server: ...` | Selected VPN server |
+| `[ENTRYPOINT] Using iptables backend: ...` | Firewall backend selected |
+| `[VPN-CONFIG] Selected server: ...` | Selected VPN server |
 | `Initialization Sequence Completed` | OpenVPN connected successfully |
-| `[HEALTHCHECK] Connection check failed` | Health check triggered reconnection |
-| `[VPN-RECONNECT] Reconnecting...` | Service restarting |
+| `[VPN-HEALTHCHECK] All connection attempts failed, triggering VPN reconnection` | Health check triggered reconnection |
+| `[VPN-RECONNECT] Starting VPN reconnection` | Service restarting |
 
 ### Inspecting the Container
 

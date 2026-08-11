@@ -6,6 +6,9 @@ No. You need **service credentials** (a separate username/password) specifically
 **Q: Where do I find my service credentials?**
 Log into [Nord Account Dashboard](https://my.nordaccount.com/) → NordVPN → Advanced Settings → Set up NordVPN manually → Service credentials tab.
 
+**Q: Can I use an access token instead of service credentials?**
+Yes. Generate a token (Nord Account Dashboard → NordVPN → Advanced Settings → Generate new token) and set it as `TOKEN` — the container fetches the service credentials from the NordVPN API at startup. If `USER`/`PASS` are also set, they take priority over the token.
+
 ## Features
 
 **Q: Does this support WireGuard?**
@@ -28,7 +31,7 @@ The `TECHNOLOGY` variable accepts the following values:
 No. NordVPN does not support inbound port forwarding. You can only access services from your LAN by publishing ports on the VPN container and setting `NETWORK` to include your LAN CIDR.
 
 **Q: How do I know which server I'm connected to?**
-Check the container logs: `docker logs vpn | grep "Server:"`. Or run the network diagnostic: `docker exec vpn /usr/local/bin/network-diagnostic --basic`.
+Check the container logs: `docker logs vpn | grep "Selected server:"`. Or run the network diagnostic: `docker exec vpn /usr/local/bin/network-diagnostic --basic`.
 
 **Q: Can I connect to a specific server?**
 Yes. Use the server hostname in `COUNTRY` or `CITY`: `-e COUNTRY=es1234` or `-e CITY=uk2567`. Specific servers get priority with `load=0`.
@@ -55,18 +58,13 @@ Every 4–8 hours is common. Use `RECREATE_VPN_CRON` for scheduled switching and
 **Q: What happens if the VPN drops?**
 The kill switch blocks all traffic except `NETWORK` CIDRs and NordVPN API IPs. If health monitoring is configured, the container will automatically reconnect. See [Security Model](Security-Model#traffic-control--kill-switch).
 
-## Permissions
-
-**Q: I'm getting permission errors on mounted volumes. How do I fix this?**
-The container runs OpenVPN as the `nordvpn` user (UID/GID `912` by default). Set `PUID` and `PGID` to match your host user's UID/GID. See [Permissions](Permissions).
-
 ## Compatibility
 
 **Q: Does this work on Raspberry Pi?**
 Yes. The image supports `arm/v6`, `arm/v7`, and `arm64`. Docker pulls the correct architecture automatically.
 
 **Q: Does this work on Synology / QNAP NAS?**
-Generally yes, but some NAS devices have older kernels or limited iptables support. The container auto-detects nft vs legacy backends. Check logs for `[ENTRYPOINT] Using IPv4 backend:` to verify.
+Generally yes, but some NAS devices have older kernels or limited iptables support. The container auto-detects nft vs legacy backends. Check logs for `[ENTRYPOINT] Using iptables backend:` to verify.
 
 **Q: What's the difference between Docker Hub and GHCR images?**
 They are identical. Use whichever registry is more convenient: `azinchen/nordvpn` (Docker Hub) or `ghcr.io/azinchen/nordvpn` (GitHub Container Registry).

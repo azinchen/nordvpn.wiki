@@ -10,7 +10,7 @@ This page describes the container's firewall behavior, kill switch, and network 
 
 ## Network Access Control (Exceptions)
 
-- **Local/LAN access (bidirectional, explicit):** Set `NETWORK=192.168.1.0/24` (semicolon-separated CIDRs supported) to allow access to those subnets **regardless of VPN status**.
+- **Local/LAN access (bidirectional, explicit):** Set `NETWORK=192.168.1.0/24` (`;`/`,`-separated CIDRs supported) to allow access to those subnets **regardless of VPN status**.
 - **No domain names allowed:** Use IPs in `NETWORK` for any non-VPN access you require.
 
 ## Rule Precedence
@@ -30,7 +30,7 @@ Because `NETWORK` remains open when the VPN is down, this is **not a strict kill
 
 ### Credential Exposure
 
-Credentials passed via `USER` and `PASS` environment variables are:
+Credentials passed via the `USER`, `PASS`, and `TOKEN` environment variables are:
 - Visible via `docker inspect` on the container
 - Visible in the process environment
 
