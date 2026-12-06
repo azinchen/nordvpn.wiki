@@ -129,7 +129,7 @@ Some servers don't accept all declared ports. If `PORT` is set and the connectio
 **Symptoms:** `RECREATE_VPN_CRON` or `CHECK_CONNECTION_CRON` is set but the scheduled task never fires.
 
 **Check:**
-1. **Syntax:** Ensure valid cron format (5 fields: minute hour day month weekday). Invalid expressions are silently ignored by crond.
+1. **Syntax:** Ensure valid cron format (5 fields: minute hour day month weekday). An invalid expression is reported in the log at start (`is not a cron expression`) and its schedule is not active.
 2. **Logs:** Look for `[INIT-SETUPCRON]` lines at startup — they show the parsed schedule in human-readable format.
 3. **Crontab:** Verify the job was written: `docker exec vpn cat /var/spool/cron/crontabs/root`
 
@@ -171,6 +171,7 @@ Key log messages:
 | `[VPN-RECONNECT] Starting VPN reconnection` | Service restarting |
 | `[INIT-CREATEAUTH] CRITICAL ERROR: Could not fetch service credentials with TOKEN` | `TOKEN` is invalid or expired — generate a new one |
 | `[INIT-FIREWALL] CRITICAL ERROR: ...` | Invalid `GATEWAY_DNS`, `TTL_SET` or `TTL_INC` value; the container sleeps instead of starting |
+| `[INIT-FIREWALL] [WARNING] TTL_SET=... is not available: the host kernel cannot rewrite the TTL` | The host kernel has no TTL target (e.g. Synology 4.4); `TTL_SET` / `TTL_INC` is skipped, the container connects without it |
 | `[SERVICE-NORDVPN] Using pre-selected config staged by reconnect` | Normal during a rotation — the new server was chosen while the old tunnel was still up |
 
 ### Inspecting the Container

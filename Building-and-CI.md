@@ -69,13 +69,14 @@ The script has its own tests, `scripts/test-update-apk-versions.sh`: they build 
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `ci-build-deploy` | every push and PR | Build and push. Branches: amd64 only → GHCR, tagged with the branch name. `main`: full platform matrix → GHCR `:dev`. Release tags: full matrix → Docker Hub + GHCR, `:<version>` and `:latest`, then the Docker Hub description is refreshed from the README and the built image is scanned (`security-docker`) |
+| `ci-live-tests` | push to `main`, every PR from a branch of this repository | Asks the maintainer's test server to run the live test suite against the commit: the image is built and exercised in a lab of virtual machines (connection, kill switch, server selection, local network, gateway mode, reconnection). The result arrives as the commit status `live-tests/ubuntu` and as a comment on the PR. Does nothing where its secrets are missing, such as in a fork; PRs from forks are not tested automatically |
 | `security-docker` | daily schedule, manual, called by CI | Trivy and Grype scans of the published image (or the just-built tag), results uploaded to the Security tab |
 | `security-comprehensive` | push / PR to `main`, weekly | Super-Linter plus Trivy filesystem and Dockerfile/config scans, results uploaded to the Security tab |
 | `maintenance-updates` | daily schedule, manual | Bot PRs, one per change: server lists in the wiki, `countries.json` / `groups.json` / `technologies.json`, the OpenVPN template, the NordVPN API IPs, OpenVPN bump, APK pin refresh, s6-overlay bump, Alpine base bump |
 | `maintenance-cleanup` | weekly schedule, manual | Prunes old GHCR and Docker Hub tags with [container-registry-pruner](https://github.com/azinchen/container-registry-pruner): release tags older than a year, development tags older than 90 days, keeping the latest per minor version; dry-run by default when run manually |
 | `wiki-publish` | tag push, manual | Mirrors the repository's `wiki/` folder into the GitHub wiki, so the published wiki always matches the latest release |
 
-Dependabot keeps the GitHub Actions versions current with weekly PRs. Platform matrix for `main` and releases: `linux/386, linux/amd64, linux/arm/v6, linux/arm/v7, linux/arm64`.
+Dependabot keeps the GitHub Actions versions current with weekly PRs. Platform matrix for `main` and releases: `linux/386, linux/amd64, linux/arm/v6, linux/arm/v7, linux/arm64, linux/riscv64`.
 
 ### Bot PR labels
 
